@@ -7,6 +7,7 @@ import {
   rawgSearch, rawgDetail, wikiFrenchTitles, wikiArticleData, wikidataInfobox,
   sgdbSearch, sgdbGrids,
 } from "../lib/api.js";
+import { jourParis } from "../lib/paris.js";
 
 // Un libellé au-dessus de chaque champ, et pas seulement une invite : une
 // invite disparaît dès la première lettre tapée, et sur un menu déroulant ou
@@ -46,7 +47,7 @@ function AddModal({ onAdd, onClose }) {
   // Le champ était vide, et `handleAdd` retombait sur la date du jour en
   // silence : correct, mais rien à l'écran ne le disait — un champ vide invite
   // à le remplir alors qu'il n'y a rien à remplir.
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(() => jourParis());
   const [loading, setLoading] = useState(false);
   const [sugg, setSugg] = useState([]);
   const [rawg, setRawg] = useState(null);
@@ -153,7 +154,7 @@ function AddModal({ onAdd, onClose }) {
       id: Date.now(), title: title.trim(), platform,
       format: platform === PC ? "démat" : fmt,
       boutique: platform === PC ? boutique.trim() : "",
-      addedDate: date || new Date().toISOString().slice(0, 10),
+      addedDate: date || jourParis(),
       genre: normaliserGenres(rawg?.genres?.map(g => g.name)),
       style: wikiExtract || "",
       lentA: null, lentDate: null,

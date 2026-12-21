@@ -4,6 +4,7 @@ import Cover from "./Cover.jsx";
 import { card, bdr, txt, mut, demat, accent, accentFond, ok, okDoux, warn, warnDoux, warnFond, danger, surAccent, compatFond, pretFond } from "../lib/theme.js";
 import { PC, PLATFORM_COLORS, BACK_COMPAT_PARENT, joursDePret, pretEnRetard } from "../lib/model.js";
 import { profondeurRetour } from "../lib/retour.js";
+import { dateParis } from "../lib/paris.js";
 
 // Une ligne de la liste : ce qu'on lit sans ouvrir.
 //
@@ -132,7 +133,7 @@ function LigneJeu({ g, onOuvrir, onPreter, onRendre }) {
         <div style={{ display: "flex", gap: 8, alignItems: "center", overflow: "hidden", whiteSpace: "nowrap", fontSize: "var(--t-legende)", color: mut }}>
           {g.metacritic && <span style={{ color: noteCouleur, fontWeight: 700 }}>MC {g.metacritic}</span>}
           {g.genre[0] && <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{g.genre[0]}</span>}
-          <span style={{ flexShrink: 0 }}>{new Date(g.addedDate).toLocaleDateString("fr-FR")}</span>
+          <span style={{ flexShrink: 0 }}>{dateParis(g.addedDate)}</span>
         </div>
       </div>
       <span style={{ color: mut, alignSelf: "center" }}>›</span>

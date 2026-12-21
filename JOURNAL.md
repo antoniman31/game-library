@@ -2829,3 +2829,37 @@ et `--logo-remplissage`) ; rien n'est mémorisé, pas de lien GitHub (choix d'An
 ### Règles communes mises à jour — 25/11/2026
 
 Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 8e4cde6), par la propagation automatique.
+
+### Règles communes mises à jour — 03/12/2026
+
+Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 456a10f), par la propagation automatique.
+
+### Règles communes mises à jour — 03/12/2026
+
+Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 563dd74), par la propagation automatique.
+
+### Règles communes mises à jour — 03/12/2026
+
+Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 3b64bd5), par la propagation automatique.
+
+### Règles communes mises à jour — 03/12/2026
+
+Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 654227d), par la propagation automatique.
+
+### Heure de Paris partout — 21/12/2026
+
+Audit du 21/12/2026, point 1 : « aujourd'hui » était le jour UTC (la veille entre minuit et 1 h, 2 h l'été), les dates affichées et le rappel de 10 h suivaient le fuseau de l'appareil.
+- `src/lib/paris.js` : `jourParis`, `decalerJour`, `instantParis` et les formats d'affichage ; tous les écrans, `model.js`, `partage.js` et `rappel.js` y passent. La durée d'un prêt compte des jours de calendrier.
+- Tests aux changements d'heure du 28/03 et du 31/10/2027, plus une garde qui refuse une date formatée hors de `paris.js` ; vus échouer sur l'ancien code. 312 tests verts.
+
+### Écarts d'interface de l'audit — 21/12/2026
+
+- « Retirer » un score : 34 px, passe à 48 px, et dit de quel jeu il s'agit au lecteur d'écran.
+- Bandeau d'erreur (`main.jsx`) : un `div` cliquable devient une alerte annoncée, masquée par un vrai bouton (70 px de haut mesurés à 360 px de large, Entrée le masque).
+- Manifeste : l'orientation n'est plus verrouillée en portrait ; l'APK a sa propre orientation, inchangée.
+- « Inclure les clés des services » : la zone du libellé fait 48 px au moins, comme ses deux voisines.
+- `src/lib/interface.test.mjs` garde les trois premiers points, vus échouer sur l'ancien code. 315 tests, `verif:ui` sans écart.
+
+### Liste « À faire par Antoni » — 21/12/2026
+
+Demandée par Antoni : ses actions étaient éparpillées dans `RESTE-A-FAIRE.md`. Elles sont en tête du fichier, les plus utiles d'abord.

@@ -11,14 +11,20 @@ import { installerLiensExternes, installerRetour, quitterApp } from './lib/natif
 // Ses couleurs sont écrites en dur exprès (exception à la règle des jetons) : il doit rester lisible même quand la
 // panne empêche la feuille de style de se charger. Blanc sur #b91c1c : 6,47:1.
 function bandeauErreur(texte) {
-  const div = document.createElement("div")
-  div.style.cssText =
-    "position:fixed; top:0; left:0; right:0; z-index:99999; background:#b91c1c;" +
+  // L'alerte est annoncée par le lecteur d'écran, et le bouton qu'elle contient se masque aussi au clavier.
+  const alerte = document.createElement("div")
+  alerte.setAttribute("role", "alert")
+  alerte.style.cssText = "position:fixed; top:0; left:0; right:0; z-index:99999"
+  const bouton = document.createElement("button")
+  bouton.type = "button"
+  bouton.style.cssText =
+    "display:block; width:100%; min-height:48px; border:0; text-align:left; background:#b91c1c;" +
     "color:#fff; padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;" +
-    "font:12px/1.4 ui-monospace,monospace; white-space:pre-wrap; cursor:pointer"
-  div.textContent = texte + "\n(toucher pour masquer)"
-  div.onclick = () => div.remove()
-  document.body.appendChild(div)
+    "font:.75rem/1.4 ui-monospace,monospace; white-space:pre-wrap; overflow-wrap:anywhere; cursor:pointer"
+  bouton.textContent = texte + "\n(toucher pour masquer)"
+  bouton.onclick = () => alerte.remove()
+  alerte.appendChild(bouton)
+  document.body.appendChild(alerte)
 }
 
 window.addEventListener("error", e => {
