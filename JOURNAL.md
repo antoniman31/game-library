@@ -2859,3 +2859,7 @@ Audit du 21/12/2026, point 1 : « aujourd'hui » était le jour UTC (la veille e
 - Manifeste : l'orientation n'est plus verrouillée en portrait ; l'APK a sa propre orientation, inchangée.
 - « Inclure les clés des services » : la zone du libellé fait 48 px au moins, comme ses deux voisines.
 - `src/lib/interface.test.mjs` garde les trois premiers points, vus échouer sur l'ancien code. 315 tests, `verif:ui` sans écart.
+
+### Liste « À faire par Antoni » — 21/12/2026
+
+Demandée par Antoni : ses actions étaient éparpillées dans `RESTE-A-FAIRE.md`. Elles sont en tête du fichier, les plus utiles d'abord.
