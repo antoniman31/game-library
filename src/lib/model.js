@@ -3,6 +3,9 @@
 // L'application suit un seul état : le jeu est-il chez moi, ou prêté ?
 // La progression (terminé, en cours, platine…) était tenue en double avec la
 // console, qui la connaît mieux ; elle a été retirée.
+
+import { jourParis } from "./paris.js";
+
 export const PRET_LONG_JOURS = 30;
 
 // ── Deux univers ───────────────────────────────────────────────────────────
@@ -241,7 +244,6 @@ export function migrateGames(list) {
   });
 }
 
-export function daysSince(date) { return Math.floor((Date.now() - date) / 86400000); }
 // Nombre de jours depuis le prêt, ou null si le jeu est chez soi.
 //
 // Une date qui n'est pas plausible rend null, elle aussi. Illisible, elle
@@ -252,14 +254,16 @@ export function daysSince(date) { return Math.floor((Date.now() - date) / 864000
 // cette fonction applique la même règle sur ce qui est déjà en place.
 export function joursDePret(g) {
   if (!g.lentA || !estDatePlausible(g.lentDate)) return null;
-  return daysSince(new Date(g.lentDate));
+  // Écart entre deux jours de calendrier à Paris : diviser des millisecondes
+  // retardait le compte d'un jour entre minuit et 1 h (2 h l'été).
+  return Math.round((new Date(aujourdhuiISO()) - new Date(String(g.lentDate).slice(0, 10))) / 86400000);
 }
 
 // Date de retour convenue, facultative, posée au moment du prêt.
 // Un seuil unique de 30 jours traite de la même façon le jeu passé à un frère
 // pour le week-end et celui confié à un collègue pour l'été. Quand la date est
 // renseignée, c'est elle qui fait foi ; sinon le seuil reste le repli.
-export const aujourdhuiISO = () => new Date().toISOString().slice(0, 10);
+export const aujourdhuiISO = () => jourParis();
 
 // Prêt qui s'éternise : le seul signal d'alerte que l'application ait encore
 // à donner. Le traitement visuel qui marquait les jeux délaissés lui revient.

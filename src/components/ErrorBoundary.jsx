@@ -1,6 +1,7 @@
 import Icone from "./Icone.jsx";
 import { Component } from "react";
 import { enregistrerFichier } from "../lib/natif.js";
+import { jourParis } from "../lib/paris.js";
 
 // Filet de sécurité autour de toute l'application.
 //
@@ -35,7 +36,7 @@ export default class ErrorBoundary extends Component {
   exporter = async () => {
     try {
       const brut = localStorage.getItem("gl_v2") || "[]";
-      const nom = `game-library-secours-${new Date().toISOString().slice(0, 10)}.json`;
+      const nom = `game-library-secours-${jourParis()}.json`;
       await enregistrerFichier(nom, brut);
     } catch (e) {
       console.error("Export de secours impossible :", e);

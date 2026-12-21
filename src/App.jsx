@@ -43,6 +43,7 @@ import {
   rawgSearch, rawgDetail, wikiFrenchTitles, wikiArticleData, pickBestWikiTitle,
   sgdbSearch, sgdbGrids, xblTitleHistory, steamMetacritic, wikidataMetacritic,
 } from "./lib/api.js";
+import { dateHeureParis, dateParis, jourParis } from "./lib/paris.js";
 
 // Jaquettes rattrapées au démarrage, par ouverture de l'application.
 const RATTRAPAGE_MAX = 12;
@@ -847,7 +848,7 @@ export default function App() {
     // détruirait son travail : on pose le choix, chiffres en main, au lieu de
     // décider à la place de l'utilisateur.
     if (!r.ok && r.conflit) {
-      const quand = r.data?.updatedAt ? new Date(r.data.updatedAt).toLocaleString("fr-FR") : "date inconnue";
+      const quand = r.data?.updatedAt ? dateHeureParis(r.data.updatedAt) : "date inconnue";
       const ecraser = window.confirm(
         `Un autre appareil a envoyé sa bibliothèque depuis ta dernière synchronisation.\n\n` +
         `Sur le relais : ${r.data?.count ?? "?"} jeu(x), enregistrés le ${quand}.\n` +
@@ -894,7 +895,7 @@ export default function App() {
     // On valide la sauvegarde distante comme un import de fichier : elle a été
     // écrite par une autre version de l'app, peut-être plus ancienne.
     const { jeux, rejetes, corriges } = validerJeuxImportes(distants);
-    const quand = r.data.updatedAt ? new Date(r.data.updatedAt).toLocaleString("fr-FR") : "date inconnue";
+    const quand = r.data.updatedAt ? dateHeureParis(r.data.updatedAt) : "date inconnue";
 
     // Un remplacement écrase du travail local : il se confirme, chiffres en main.
     const ok = window.confirm(
@@ -942,7 +943,7 @@ export default function App() {
   // panneau de partage du système. L'appel devient asynchrone et peut échouer —
   // une écriture sur disque, ça se rate — donc il le dit.
   const exportJSON = async () => {
-    const nom = `game-library-${new Date().toISOString().slice(0, 10)}.json`;
+    const nom = `game-library-${jourParis()}.json`;
     try {
       const r = await enregistrerFichier(nom, JSON.stringify(games, null, 2));
       // Sur le site le téléchargement se voit tout seul ; dans l'app, refuser
@@ -1563,7 +1564,7 @@ export default function App() {
                       <div style={{ color:tard?danger:mut, fontSize: "var(--t-legende)" }}>
                         {days}j
                         {g.lentRetourPrevu
-                          ? ` · à rendre le ${new Date(g.lentRetourPrevu).toLocaleDateString("fr-FR")}`
+                          ? ` · à rendre le ${dateParis(g.lentRetourPrevu)}`
                           : ""}
                         {tard && <> <Icone nom="warning" /></>}
                       </div>
@@ -1583,7 +1584,7 @@ export default function App() {
                   <div key={i} style={{ display:"flex", gap:10, alignItems:"baseline", padding:"8px 2px", borderTop:`1px solid ${bdr}` }}>
                     <div style={{ flex:1, minWidth:0 }}>
                       <div style={{ color:txt, fontSize: "var(--t-petit)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{e.titre}</div>
-                      <div style={{ color:mut, fontSize: "var(--t-legende)" }}>{e.a} · rendu le {new Date(e.au).toLocaleDateString("fr-FR")}</div>
+                      <div style={{ color:mut, fontSize: "var(--t-legende)" }}>{e.a} · rendu le {dateParis(e.au)}</div>
                     </div>
                     <span style={{ color:mut, fontSize: "var(--t-legende)", flexShrink:0 }}>{dureeEntreeHistorique(e)} j</span>
                     <button onClick={() => supprimerPretPasse(e.jeuId, e.index, e)}

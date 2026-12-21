@@ -10,6 +10,7 @@ import SousOnglets from "./SousOnglets.jsx";
 import PanneauOutils from "./PanneauOutils.jsx";
 import { versionInstallee, estNatif } from "../lib/natif.js";
 import Signature from "./Signature.jsx";
+import { dateHeureParis } from "../lib/paris.js";
 
 // Les réglages, refaits.
 //
@@ -320,7 +321,7 @@ export default function SettingsView({
                 <Icone nom={ageSauvegarde.niveau === "fraiche" ? "check" : "warning"} />{" "}
                 Dernière sauvegarde : {texteAgeSauvegarde(ageSauvegarde)}
                 {sync.majLe && ageSauvegarde.niveau !== "jamais"
-                  ? ` (${new Date(sync.majLe).toLocaleString("fr-FR")})` : ""}
+                  ? ` (${dateHeureParis(sync.majLe)})` : ""}
                 {ageSauvegarde.niveau !== "fraiche" && (
                   <span style={{ display: "block", color: mut }}>
                     Tout ce que tu as ajouté depuis n'existe que sur cet appareil.
