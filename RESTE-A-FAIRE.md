@@ -4,6 +4,18 @@ Liste de travail courte, pas un journal : voir [`JOURNAL.md`](JOURNAL.md) pour
 l'historique des décisions, [`README.md`](README.md) et `docs/` pour l'état
 du projet. (Anciennement `TODO.md`, renommé le 16/11/2026.)
 
+## À faire par Antoni (liste du 21/12/2026)
+
+L'essentiel d'abord ; le détail et les points plus anciens restent dans les sections suivantes. Dis à Claude ce qui est vu : la ligne part.
+
+- [ ] **Reconstruire l'APK** (workflow « Application Android »), l'installer, puis vérifier démarrage, bouton Retour et partage.
+      La dernière construction date du 16/11/2026.
+- [ ] **S26, appli installée** : elle tourne en paysage.
+- [ ] **S26, dates** : celle d'un prêt et l'heure de la dernière sauvegarde sont à l'heure de Paris.
+- [ ] **S26 et PC, site** : jaquettes, recherche, synchronisation et services marchent comme avant ; le site s'ouvre en mode
+      avion.
+- [ ] **Fiche *Plague Inc: Evolved*** : ressaisir la série « Plague Inc. » si elle manque.
+
 ## Audit design du 21/11/2026
 
 - Fait : le contraste est mesuré par `src/lib/contraste.test.mjs` (toutes les paires à 4,5:1 ou plus).
