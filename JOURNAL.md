@@ -2845,3 +2845,9 @@ Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 3b64bd
 ### Règles communes mises à jour — 03/12/2026
 
 Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 654227d), par la propagation automatique.
+
+### Heure de Paris partout — 21/12/2026
+
+Audit du 21/12/2026, point 1 : « aujourd'hui » était le jour UTC (la veille entre minuit et 1 h, 2 h l'été), les dates affichées et le rappel de 10 h suivaient le fuseau de l'appareil.
+- `src/lib/paris.js` : `jourParis`, `decalerJour`, `instantParis` et les formats d'affichage ; tous les écrans, `model.js`, `partage.js` et `rappel.js` y passent. La durée d'un prêt compte des jours de calendrier.
+- Tests aux changements d'heure du 28/03 et du 31/10/2027, plus une garde qui refuse une date formatée hors de `paris.js` ; vus échouer sur l'ancien code. 312 tests verts.

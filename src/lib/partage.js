@@ -10,11 +10,13 @@
 // partager donne les jeux Switch ; choisir « note ≥ 80 » donne les mieux notés.
 // Un deuxième sélecteur aurait redit ce que le panneau des filtres dit mieux.
 
+import { dateParis } from "./paris.js";
+
 const PLATEFORME_INCONNUE = "Autres";
 
 const dateFr = (iso) => {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("fr-FR");
+  return Number.isNaN(d.getTime()) ? null : dateParis(d);
 };
 
 // Le format est dit sur chaque ligne, et pas seulement pour faire joli : un jeu
