@@ -13,6 +13,7 @@ import {
   rawgSearch, rawgDetail, wikiFrenchTitles, wikiArticleData, wikidataInfobox,
   sgdbSearch, sgdbGrids,
 } from "../lib/api.js";
+import { dateParis } from "../lib/paris.js";
 
 // Le détail d'une fiche, tel qu'il s'affiche dans un panneau glissant.
 //
@@ -257,7 +258,7 @@ function FicheDetail({ g, onEdit, onDelete, onEnrich, onSerie, autresEditions: a
                  pas. Le dire vaut mieux qu'une ligne absente, qui se lit
                  comme un oubli et fait relancer la recherche. */
               : g.noteAbsente ? <><br />Pas de note connue</> : null}
-            <br />Ajouté le {new Date(g.addedDate).toLocaleDateString("fr-FR")}
+            <br />Ajouté le {dateParis(g.addedDate)}
 
           </div>
 
@@ -351,10 +352,10 @@ function FicheDetail({ g, onEdit, onDelete, onEnrich, onSerie, autresEditions: a
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ color: warn, fontSize: "var(--t-petit)", fontWeight: 600, paddingTop: 2 }}><Icone nom="outbox" /> Prêté à {g.lentA}</div>
               <div style={{ color: warn, fontSize: "var(--t-legende)", margin: "2px 0 8px" }}>
-                Depuis le {new Date(g.lentDate).toLocaleDateString("fr-FR")}
+                Depuis le {dateParis(g.lentDate)}
                 {jours !== null ? ` · ${jours} jour${jours > 1 ? "s" : ""}` : ""}
                 {enRetard && <> <Icone nom="warning" /></>}
-                {g.lentRetourPrevu && <><br />À rendre le {new Date(g.lentRetourPrevu).toLocaleDateString("fr-FR")}</>}
+                {g.lentRetourPrevu && <><br />À rendre le {dateParis(g.lentRetourPrevu)}</>}
               </div>
               <div style={{ display: "flex", gap: "var(--ecart-tap)", flexWrap: "wrap" }}>
                 <button onClick={() => onEnrich(g.id, rendreJeu(g))}
