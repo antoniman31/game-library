@@ -3,6 +3,7 @@ import { card, bdr, txt, mut, accent, accentFond, ok, okFond, warn, warnFond, da
 import { PLATFORM_COLORS } from "../lib/model.js";
 import { statsCirculation, statsCollection } from "../lib/stats.js";
 import SousOnglets from "./SousOnglets.jsx";
+import { dateParis, heureParis, jourParis } from "../lib/paris.js";
 
 // L'onglet Stats montrait trois chiffres et les genres, alors que
 // l'application stocke bien davantage. Deux sous-onglets, parce que les deux
@@ -158,8 +159,8 @@ const Courbe = ({ donnees, couleur = accentFond, etiquette = (c) => c, periode }
 // « 2025-10 » → « oct. 2025 », pour nommer les deux bouts d'une série de mois.
 const moisLong = (cle) => {
   const [an, mois] = String(cle).split("-");
-  const d = new Date(Number(an), Number(mois) - 1, 1);
-  return Number.isNaN(d.getTime()) ? cle : d.toLocaleDateString("fr-FR", { month: "short", year: "numeric" });
+  const d = new Date(Date.UTC(Number(an), Number(mois) - 1, 1));
+  return Number.isNaN(d.getTime()) ? cle : dateParis(d, { month: "short", year: "numeric" });
 };
 const periodeMois = (donnees) => (donnees.length > 1
   ? `${moisLong(donnees[0][0])} → ${moisLong(donnees[donnees.length - 1][0])}`
@@ -254,8 +255,8 @@ function Circulation({ games, jour }) {
         <Bloc titre="Dehors en ce moment">
           {s.dehors.map(d => (
             <Ligne key={`${d.titre}-${d.a}`} gauche={`${d.titre} · ${d.a}`}
-              droite={`${d.jours} j${d.prevu ? ` · à rendre le ${new Date(d.prevu).toLocaleDateString("fr-FR")}` : ""}`}
-              couleur={d.prevu && d.prevu < new Date().toISOString().slice(0, 10) ? danger : d.jours > 60 ? warn : mut} />
+              droite={`${d.jours} j${d.prevu ? ` · à rendre le ${dateParis(d.prevu)}` : ""}`}
+              couleur={d.prevu && d.prevu < jourParis() ? danger : d.jours > 60 ? warn : mut} />
           ))}
         </Bloc>
       )}
@@ -550,7 +551,7 @@ export default function StatsView({ games, univers, aPrete }) {
   // Le bouton relit l'heure et la passe aux calculs : c'est la seule chose
   // qu'il puisse rafraîchir, parce que c'est la seule qui vieillit.
   const [calculLe, setCalculLe] = useState(() => Date.now());
-  const jour = new Date(calculLe).toISOString().slice(0, 10);
+  const jour = jourParis(new Date(calculLe));
 
   return (
     <div>
@@ -570,7 +571,7 @@ export default function StatsView({ games, univers, aPrete }) {
           cursor: "pointer", fontFamily: "inherit",
         }}>↻ Recalculer</button>
       <div style={{ color: mut, fontSize: "var(--t-legende)", textAlign: "center", marginTop: 6, lineHeight: 1.5, opacity: 0.8 }}>
-        Calculé à {new Date(calculLe).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}.
+        Calculé à {heureParis(calculLe)}.
         Les chiffres suivent la bibliothèque en direct ; seuls les jours écoulés se figent.
       </div>
     </div>

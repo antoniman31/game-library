@@ -10,10 +10,11 @@
 // teste sans téléphone.
 
 import { JOURS_SAUVEGARDE_VIEILLE } from "./preferences.js";
+import { decalerJour, instantParis, jourParis } from "./paris.js";
 
 // Dix heures du matin, et le choix n'est pas cosmétique : une notification qui
 // tombe à trois heures du matin réveille, et la seule chose qu'on retienne
-// d'un rappel qui réveille, c'est comment le couper. L'heure locale, pas UTC —
+// d'un rappel qui réveille, c'est comment le couper. L'heure de Paris, pas UTC —
 // c'est la seule chose que l'utilisateur ressent.
 export const HEURE_RAPPEL = 10;
 
@@ -38,15 +39,14 @@ export function prochainRappel({ configuree, majLe } = {}, maintenant = Date.now
 
 // Le prochain HEURE_RAPPEL à partir d'un instant, jamais dans le passé.
 //
-// `setHours` sur une Date locale traverse correctement les changements
-// d'heure : le 10:00 d'un dimanche de bascule est un vrai 10:00, pas 09:00 ni
-// 11:00. C'est la raison pour laquelle on passe par une Date plutôt que par de
-// l'arithmétique sur des millisecondes.
+// `instantParis` traverse correctement les changements d'heure : le 10:00 d'un
+// dimanche de bascule est un vrai 10:00 à Paris, pas 09:00 ni 11:00. C'est la
+// raison pour laquelle on décale un jour de calendrier plutôt que des
+// millisecondes.
 function prochaineHeure(depuis, maintenant) {
-  const d = new Date(depuis);
-  d.setHours(HEURE_RAPPEL, 0, 0, 0);
-  if (d.getTime() <= Math.max(depuis, maintenant)) d.setDate(d.getDate() + 1);
-  return d.getTime();
+  const jour = jourParis(new Date(depuis));
+  const quand = instantParis(jour, HEURE_RAPPEL);
+  return quand > Math.max(depuis, maintenant) ? quand : instantParis(decalerJour(jour, 1), HEURE_RAPPEL);
 }
 
 // Faut-il replanifier ?

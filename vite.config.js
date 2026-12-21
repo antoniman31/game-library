@@ -68,7 +68,6 @@ export default defineConfig(({ mode }) => {
         description: 'Bibliothèque de jeux vidéo Xbox et Switch : catalogue, prêts et statistiques.',
         lang: 'fr',
         display: 'standalone',
-        orientation: 'portrait',
         // Ces deux couleurs habillent l'application AVANT qu'elle s'exécute :
         // l'écran de démarrage de la PWA installée, et la barre système autour
         // d'elle. Elles étaient restées sur le bleu nuit d'un thème sombre qui
