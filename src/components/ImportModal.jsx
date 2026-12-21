@@ -4,6 +4,7 @@ import { bdr, bdrChamp, txt, mut, accent, accentFond, dangerDoux, ok, danger, su
 import { XBOX_SERIES_CUTOFF, isBackCompatPlatform } from "../lib/model.js";
 import { xblTitleHistory, normTitle, rawgSearch } from "../lib/api.js";
 import Sheet from "./Sheet.jsx";
+import { jourParis } from "../lib/paris.js";
 
 // Import de la bibliothèque Xbox.
 //
@@ -69,7 +70,7 @@ function ImportModal({ games, onImportGames, onClose }) {
       // Date d'ajout = date de sortie officielle (croisement RAWG), fallback lastPlayed / aujourd'hui.
       let released = null;
       try { const res = await rawgSearch(t.name); released = res[0]?.released || null; } catch {}
-      const addedDate = released || (t.lastPlayed ? t.lastPlayed.slice(0, 10) : new Date().toISOString().slice(0, 10));
+      const addedDate = released || (t.lastPlayed ? t.lastPlayed.slice(0, 10) : jourParis());
       const platform = addedDate >= XBOX_SERIES_CUTOFF ? "Xbox Series X" : "Xbox One";
       created.push({
         id: Date.now() + i, title: t.name, platform, format: "démat", addedDate,

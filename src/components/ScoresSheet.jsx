@@ -40,8 +40,8 @@ export default function ScoresSheet({ bilan, onAnnulerScore, onClose }) {
               </div>
             </div>
             <span style={{ color: t.score >= 80 ? ok : t.score >= 60 ? warn : danger, fontSize: "var(--t-corps)", fontWeight: 700, flexShrink: 0 }}>{t.score}</span>
-            <button onClick={() => onAnnulerScore(t.id)} title="Retirer ce score"
-              style={{ flexShrink: 0, minHeight: 34, padding: "0 10px", background: "transparent", border: `1px solid ${bdr}`, color: mut, borderRadius: "var(--r-sm)", fontSize: "var(--t-legende)", cursor: "pointer" }}>
+            <button onClick={() => onAnnulerScore(t.id)} aria-label={`Retirer le score de ${t.titre}`}
+              style={{ flexShrink: 0, minHeight: "var(--tap-min)", minWidth: "var(--tap-min)", padding: "0 12px", background: "transparent", border: `1px solid ${bdr}`, color: mut, borderRadius: "var(--r-sm)", fontSize: "var(--t-legende)", cursor: "pointer" }}>
               Retirer
             </button>
           </div>
