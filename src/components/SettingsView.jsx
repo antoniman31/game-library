@@ -250,7 +250,7 @@ export default function SettingsView({
             {/* Les clés ne partent que si on le demande, et la conséquence est
             écrite à côté : cocher change ce que le code de synchronisation
             protège — une liste de jeux devient une liste d'identifiants. */}
-        <label style={{ display: "flex", gap: "var(--ecart-tap)", alignItems: "flex-start", marginTop: 12, paddingTop: 12, borderTop: `1px solid ${bdr}`, cursor: "pointer" }}>
+        <label style={{ display: "flex", gap: "var(--ecart-tap)", alignItems: "flex-start", minHeight: "var(--tap-min)", marginTop: 12, paddingTop: 12, borderTop: `1px solid ${bdr}`, cursor: "pointer" }}>
           <input type="checkbox" checked={!!sync.avecCles}
             onChange={e => majSync({ ...sync, avecCles: e.target.checked })}
             style={{ marginTop: 2, width: 16, height: 16, accentColor: ACCENT, flexShrink: 0 }} />
