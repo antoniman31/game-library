@@ -152,27 +152,24 @@ bibliothèque d'aujourd'hui.
 
 ## Structure du dépôt
 
-```
-├── .github/workflows/
-│   ├── deploy.yml        Lint, tests, build, publication GitHub Pages
-│   ├── worker.yml        Tests puis déploiement du Worker (dès que worker/** change)
-│   └── android.yml       APK à la demande (publication ou débogage)
-├── worker/               Relais CORS + sauvegarde en ligne, sans secret (index.js, test.mjs, wrangler.toml)
-├── scripts/              Audit, dates suspectes, mesure de l'APK, génération Android, verif-ui
-├── public/               Icônes PWA, favicon
-├── src/
-│   ├── App.jsx           Ossature : état global, en-tête, onglets
-│   ├── main.jsx          Montage + garde-fou d'erreurs global
-│   ├── index.css         Jetons : couleurs, cibles tactiles, typographie, formes
-│   ├── lib/              Logique pure, un fichier *.test.mjs à côté de chaque module
-│   │                     (api.js et natif.js restent minces : réseau et natif)
-│   └── components/       Fiches, modales, panneaux, statistiques, réglages
-├── index.html            Script anti-clignotement du thème
-├── vite.config.js        Base, PWA, proxys de développement, mode android
-├── capacitor.config.json
-├── CLAUDE.md             Règles de travail du projet
-├── RESTE-A-FAIRE.md      Ce qui reste à faire
-└── JOURNAL.md            Journal : décisions, bugs, impasses
-```
+- `.github/workflows/`
+  - `deploy.yml` : Lint, tests, build, publication GitHub Pages
+  - `worker.yml` : Tests puis déploiement du Worker (dès que worker/** change)
+  - `android.yml` : APK à la demande (publication ou débogage)
+- `worker/` : Relais CORS + sauvegarde en ligne, sans secret (index.js, test.mjs, wrangler.toml)
+- `scripts/` : Audit, dates suspectes, mesure de l'APK, génération Android, verif-ui
+- `public/` : Icônes PWA, favicon
+- `src/`
+  - `App.jsx` : Ossature : état global, en-tête, onglets
+  - `main.jsx` : Montage + garde-fou d'erreurs global
+  - `index.css` : Jetons : couleurs, cibles tactiles, typographie, formes
+  - `lib/` : Logique pure, un fichier *.test.mjs à côté de chaque module (api.js et natif.js restent minces : réseau et natif)
+  - `components/` : Fiches, modales, panneaux, statistiques, réglages
+- `index.html` : Script anti-clignotement du thème
+- `vite.config.js` : Base, PWA, proxys de développement, mode android
+- `capacitor.config.json`
+- `CLAUDE.md` : Règles de travail du projet
+- `RESTE-A-FAIRE.md` : Ce qui reste à faire
+- `JOURNAL.md` : Journal : décisions, bugs, impasses
 
 `android/` et `assets/` sont engendrés par `npm run android` et ignorés par git.
