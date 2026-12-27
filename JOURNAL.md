@@ -2863,3 +2863,7 @@ Audit du 21/12/2026, point 1 : « aujourd'hui » était le jour UTC (la veille e
 ### Liste « À faire par Antoni » — 21/12/2026
 
 Demandée par Antoni : ses actions étaient éparpillées dans `RESTE-A-FAIRE.md`. Elles sont en tête du fichier, les plus utiles d'abord.
+
+### Règles communes mises à jour — 27/12/2026
+
+Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit ee8accc), par la propagation automatique.
